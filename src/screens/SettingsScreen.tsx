@@ -70,7 +70,7 @@ export const SettingsScreen = () => {
             <Card className="mt-6 mb-6">
                 <CardHeader>
                     <CardTitle className="flex-row items-center gap-2">
-                        <Wallet color="black" size={20} />
+                        <Wallet color="#F5D142" size={20} />
                         <Text className="ml-2 text-foreground font-semibold">Limite Mensal</Text>
                     </CardTitle>
                 </CardHeader>
@@ -99,7 +99,7 @@ export const SettingsScreen = () => {
                                 <TouchableOpacity
                                     key={limit}
                                     onPress={() => setMonthlyLimit(limit.toString())}
-                                    className="bg-background border border-input rounded-md px-3 py-1"
+                                    className="bg-background border border-border rounded-md px-3 py-1"
                                 >
                                     <Text className="text-xs text-foreground font-medium">{formatCurrency(limit)}</Text>
                                 </TouchableOpacity>
@@ -108,7 +108,7 @@ export const SettingsScreen = () => {
                     </View>
 
                     <Button onPress={handleSave} className="w-full mt-2">
-                        <Save color="white" size={16} className="mr-2" />
+                        <Save color="#0F0F0F" size={16} className="mr-2" />
                         <Text className="text-primary-foreground font-medium ml-2">Salvar Configurações</Text>
                     </Button>
                 </CardContent>
@@ -118,7 +118,7 @@ export const SettingsScreen = () => {
             <Card className="mb-6">
                 <CardHeader>
                     <CardTitle className="flex-row items-center gap-2">
-                        <Info color="black" size={20} />
+                        <Info color="#F5D142" size={20} />
                         <Text className="ml-2 text-foreground font-semibold">Como Funciona</Text>
                     </CardTitle>
                 </CardHeader>

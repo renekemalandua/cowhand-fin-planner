@@ -19,6 +19,34 @@ import { initializeSync } from './src/lib/sync';
 const Tab = createBottomTabNavigator();
 const queryClient = new QueryClient();
 
+// CowHand Dark-Only Theme Colors
+const COLORS = {
+  background: '#0F0F0F', // HSL 0 0% 6%
+  primary: '#F5D142',    // HSL 45 90% 55% (Bright Gold)
+  card: '#141414',       // HSL 0 0% 8%
+  text: '#FAFAFA',       // HSL 0 0% 98%
+  border: '#262626',     // HSL 0 0% 15%
+  muted: '#A6A6A6',      // HSL 0 0% 65%
+};
+
+const DarkTheme = {
+  dark: true,
+  colors: {
+    primary: COLORS.primary,
+    background: COLORS.background,
+    card: COLORS.card,
+    text: COLORS.text,
+    border: COLORS.border,
+    notification: COLORS.primary,
+  },
+  fonts: {
+    regular: { fontFamily: 'System', fontWeight: '400' } as const,
+    medium: { fontFamily: 'System', fontWeight: '500' } as const,
+    bold: { fontFamily: 'System', fontWeight: '700' } as const,
+    heavy: { fontFamily: 'System', fontWeight: '900' } as const,
+  }
+};
+
 // Initialize sync
 initializeSync();
 
@@ -26,12 +54,16 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <SafeAreaProvider>
-        <NavigationContainer>
+        <NavigationContainer theme={DarkTheme}>
           <Tab.Navigator
             screenOptions={{
               headerShown: false,
-              tabBarActiveTintColor: '#000', // Adjust based on theme
-              tabBarInactiveTintColor: '#666',
+              tabBarActiveTintColor: COLORS.primary,
+              tabBarInactiveTintColor: COLORS.muted,
+              tabBarStyle: {
+                backgroundColor: COLORS.card,
+                borderTopColor: COLORS.border,
+              },
             }}
           >
             <Tab.Screen

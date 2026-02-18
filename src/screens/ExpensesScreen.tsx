@@ -225,7 +225,7 @@ export const ExpensesScreen = () => {
                     }}
                     className="bg-primary text-primary-foreground"
                 >
-                    <Plus className="mr-2" color="white" size={16} />
+                    <Plus className="mr-2" color="#0F0F0F" size={16} />
                     <Text className="text-primary-foreground font-medium">Adicionar</Text>
                 </Button>
             </View>

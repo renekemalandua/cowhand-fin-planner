@@ -44,7 +44,7 @@ export const ExpenseCard: React.FC<ExpenseCardProps> = ({ expense, onEdit, reloa
                                 onPress={() => onEdit(expense)}
                                 className="h-8 w-8 p-0 items-center justify-center"
                             >
-                                <Edit color="black" size={16} />
+                                <Edit color="#F5D142" size={16} />
                             </Button>
                             <Button
                                 variant="ghost"
@@ -52,7 +52,7 @@ export const ExpenseCard: React.FC<ExpenseCardProps> = ({ expense, onEdit, reloa
                                 onPress={handleDelete}
                                 className="h-8 w-8 p-0 items-center justify-center"
                             >
-                                <Trash2 color="red" size={16} />
+                                <Trash2 color="#EF4444" size={16} />
                             </Button>
                         </View>
                     </View>

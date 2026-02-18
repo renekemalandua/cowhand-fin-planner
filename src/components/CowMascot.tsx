@@ -44,18 +44,15 @@ export const CowMascot: React.FC<CowMascotProps> = ({
     const getMoodColor = () => {
         switch (mood) {
             case 'happy':
-                return 'text-green-500'; // text-success
+                return 'text-success';
             case 'warning':
-                return 'text-yellow-600'; // text-primary (assuming primary is yellowish/brownish for cowhand?)
-            // Actually, need to check index.css for colors.
-            // For now, I'll use safe defaults or configured colors if I had them.
-            // Tailwind default colors are fine for now.
+                return 'text-primary';
             case 'angry':
-                return 'text-red-500'; // text-destructive
+                return 'text-destructive';
             case 'celebrating':
-                return 'text-blue-500'; // text-primary
+                return 'text-primary';
             default:
-                return 'text-black'; // text-foreground
+                return 'text-foreground';
         }
     };
 

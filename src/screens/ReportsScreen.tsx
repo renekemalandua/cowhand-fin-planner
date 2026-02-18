@@ -137,7 +137,7 @@ Relatório gerado em ${new Date().toLocaleDateString('pt-PT')} pelo CowHand.
                 </View>
 
                 <Button onPress={handleExport} size="sm" className="flex-row items-center gap-2">
-                    <FileText color="white" size={16} />
+                    <FileText color="#0F0F0F" size={16} />
                     <Text className="text-primary-foreground">Exportar</Text>
                 </Button>
             </View>
@@ -146,7 +146,7 @@ Relatório gerado em ${new Date().toLocaleDateString('pt-PT')} pelo CowHand.
             <Card className="mb-6">
                 <CardHeader>
                     <CardTitle className="flex-row items-center gap-2">
-                        <Calendar color="black" size={20} />
+                        <Calendar color="#F5D142" size={20} />
                         <Text className="ml-2 text-foreground font-semibold">Resumo Mensal</Text>
                     </CardTitle>
                 </CardHeader>
@@ -172,7 +172,7 @@ Relatório gerado em ${new Date().toLocaleDateString('pt-PT')} pelo CowHand.
             <Card className="mb-6">
                 <CardHeader>
                     <CardTitle className="flex-row items-center gap-2">
-                        <PieChart color="black" size={20} />
+                        <PieChart color="#F5D142" size={20} />
                         <Text className="ml-2 text-foreground font-semibold">Gastos por Categoria</Text>
                     </CardTitle>
                 </CardHeader>
@@ -207,7 +207,7 @@ Relatório gerado em ${new Date().toLocaleDateString('pt-PT')} pelo CowHand.
             <Card className="mb-6">
                 <CardHeader>
                     <CardTitle className="flex-row items-center gap-2">
-                        <TrendingUp color="black" size={20} />
+                        <TrendingUp color="#F5D142" size={20} />
                         <Text className="ml-2 text-foreground font-semibold">Gastos por Semana</Text>
                     </CardTitle>
                 </CardHeader>

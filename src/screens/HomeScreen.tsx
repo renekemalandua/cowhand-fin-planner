@@ -112,9 +112,9 @@ export const HomeScreen = () => {
     };
 
     const getProgressColor = (percentage: number) => {
-        if (percentage <= 60) return 'bg-green-500'; // bg-success
-        if (percentage <= 85) return 'bg-yellow-500'; // bg-primary (approx)
-        return 'bg-red-500'; // bg-destructive
+        if (percentage <= 60) return 'bg-success';
+        if (percentage <= 85) return 'bg-primary';
+        return 'bg-destructive';
     };
 
     const monthlyProgress = data.monthlyLimit > 0 ? (data.monthlySpent / data.monthlyLimit) * 100 : 0;
@@ -178,8 +178,8 @@ export const HomeScreen = () => {
             <Card>
                 <CardHeader className="pb-3">
                     <CardTitle className="text-lg flex-row items-center gap-2">
-                        <Calendar color="black" size={20} />
-                        <Text className="ml-2">Esta Semana</Text>
+                        <Calendar color="#F5D142" size={20} />
+                        <Text className="ml-2 text-foreground">Esta Semana</Text>
                     </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
@@ -241,19 +241,19 @@ export const HomeScreen = () => {
             <View className="flex-row gap-4 justify-between">
                 <Button
                     onPress={() => navigation.navigate('Expenses')}
-                    className="flex-1 h-20 flex-col gap-2 items-center justify-center bg-card border border-input shadow-sm"
+                    className="flex-1 h-20 flex-col gap-2 items-center justify-center bg-card border border-border shadow-sm"
                     variant="outline"
                 >
-                    <Wallet color="black" size={24} />
+                    <Wallet color="#F5D142" size={24} />
                     <Text className="text-foreground font-medium">Adicionar Gasto</Text>
                 </Button>
 
                 <Button
                     onPress={() => navigation.navigate('Settings')}
-                    className="flex-1 h-20 flex-col gap-2 items-center justify-center bg-card border border-input shadow-sm"
+                    className="flex-1 h-20 flex-col gap-2 items-center justify-center bg-card border border-border shadow-sm"
                     variant="outline"
                 >
-                    <Calendar color="black" size={24} />
+                    <Calendar color="#F5D142" size={24} />
                     <Text className="text-foreground font-medium">Ajustar Limite</Text>
                 </Button>
             </View>

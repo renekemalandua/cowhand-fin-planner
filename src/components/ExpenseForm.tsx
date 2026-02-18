@@ -72,12 +72,12 @@ export const ExpenseForm: React.FC<ExpenseFormProps> = ({
                 <Label nativeID="category">Categoria</Label>
                 <TouchableOpacity
                     onPress={() => setIsCategoryOpen(true)}
-                    className="flex h-10 w-full flex-row items-center justify-between rounded-md border border-input bg-background px-3 py-2"
+                    className="flex h-10 w-full flex-row items-center justify-between rounded-md border border-border bg-card px-3 py-2"
                 >
-                    <Text className={cn("text-sm", !formData.category && "text-muted-foreground")}>
+                    <Text className={cn("text-sm", !formData.category ? "text-muted-foreground" : "text-foreground")}>
                         {formData.category || "Selecione uma categoria"}
                     </Text>
-                    <ChevronDown size={16} className="opacity-50" color="black" />
+                    <ChevronDown size={16} className="opacity-70" color="#F5D142" />
                 </TouchableOpacity>
 
                 <Modal visible={isCategoryOpen} transparent animationType="fade">
