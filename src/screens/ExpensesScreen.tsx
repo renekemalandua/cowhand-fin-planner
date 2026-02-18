@@ -1,6 +1,7 @@
 import React, { useState, useCallback } from 'react';
 import { View, Text, ScrollView, Modal, TouchableOpacity, RefreshControl, Alert } from 'react-native';
 import { useFocusEffect } from '@react-navigation/native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import {
@@ -153,112 +154,114 @@ export const ExpensesScreen = () => {
     };
 
     return (
-        <View className="flex-1 bg-background">
-            {/* Expense Feedback Modal */}
-            <Modal
-                visible={!!showExpenseFeedback}
-                transparent
-                animationType="fade"
-                onRequestClose={() => setShowExpenseFeedback(null)}
-            >
-                <View className="flex-1 bg-black/50 justify-center items-center p-4">
-                    <View className="bg-background p-6 rounded-lg w-full max-w-sm items-center shadow-lg">
-                        {showExpenseFeedback && (
-                            <>
-                                <CowMascot
-                                    mood={getExpenseFeedbackMood(showExpenseFeedback)}
-                                    message={getExpenseFeedbackMessage(showExpenseFeedback)}
-                                    size="lg"
-                                />
-                                <Button
-                                    onPress={() => setShowExpenseFeedback(null)}
-                                    className="mt-6 w-full"
-                                >
-                                    OK
-                                </Button>
-                            </>
-                        )}
-                    </View>
-                </View>
-            </Modal>
-
-            {/* Add/Edit Modal */}
-            <Modal
-                visible={isAddDialogOpen}
-                animationType="slide"
-                presentationStyle="pageSheet"
-                onRequestClose={() => setIsAddDialogOpen(false)}
-            >
-                <View className="flex-1 bg-background p-4 pt-10">
-                    <View className="flex-row justify-between items-center mb-6">
-                        <Text className="text-xl font-bold text-foreground">
-                            {editingExpense ? 'Editar Gasto' : 'Adicionar Novo Gasto'}
-                        </Text>
-                        <TouchableOpacity onPress={() => setIsAddDialogOpen(false)}>
-                            <Text className="text-blue-500 font-medium">Fechar</Text>
-                        </TouchableOpacity>
-                    </View>
-
-                    <ExpenseForm
-                        formData={formData}
-                        setFormData={setFormData}
-                        editingExpense={editingExpense}
-                        handleSubmit={handleSubmit}
-                        resetForm={resetForm}
-                        setIsAddDialogOpen={setIsAddDialogOpen}
-                    />
-                </View>
-            </Modal>
-
-            <View className="p-4 border-b border-border bg-background flex-row justify-between items-center">
-                <View>
-                    <Text className="text-2xl font-bold text-foreground">Meus Gastos</Text>
-                    <Text className="text-muted-foreground">
-                        Total este mês: {formatCurrency(totalThisMonth)}
-                    </Text>
-                </View>
-
-                <Button
-                    onPress={() => {
-                        resetForm();
-                        setIsAddDialogOpen(true);
-                    }}
-                    className="bg-primary text-primary-foreground"
+        <SafeAreaView className="flex-1 bg-background" edges={['top']}>
+            <View className="flex-1">
+                {/* Expense Feedback Modal */}
+                <Modal
+                    visible={!!showExpenseFeedback}
+                    transparent
+                    animationType="fade"
+                    onRequestClose={() => setShowExpenseFeedback(null)}
                 >
-                    <Plus className="mr-2" color="#0F0F0F" size={16} />
-                    <Text className="text-primary-foreground font-medium">Adicionar</Text>
-                </Button>
-            </View>
+                    <View className="flex-1 bg-black/50 justify-center items-center p-4">
+                        <View className="bg-background p-6 rounded-lg w-full max-w-sm items-center shadow-lg">
+                            {showExpenseFeedback && (
+                                <>
+                                    <CowMascot
+                                        mood={getExpenseFeedbackMood(showExpenseFeedback)}
+                                        message={getExpenseFeedbackMessage(showExpenseFeedback)}
+                                        size="lg"
+                                    />
+                                    <Button
+                                        onPress={() => setShowExpenseFeedback(null)}
+                                        className="mt-6 w-full"
+                                    >
+                                        OK
+                                    </Button>
+                                </>
+                            )}
+                        </View>
+                    </View>
+                </Modal>
 
-            <ScrollView
-                contentContainerStyle={{ padding: 16, paddingBottom: 100 }}
-                refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
-            >
-                {expenses.length === 0 ? (
-                    <Card>
-                        <CardContent className="pt-6">
-                            <View className="items-center space-y-4">
-                                <Text className="text-6xl">💰</Text>
-                                <View className="items-center">
-                                    <Text className="text-lg font-semibold text-foreground text-center">Nenhum gasto registrado</Text>
-                                    <Text className="text-muted-foreground text-center mt-2">
-                                        Adicione seus primeiros gastos para começar a controlar suas finanças.
-                                    </Text>
-                                </View>
-                            </View>
-                        </CardContent>
-                    </Card>
-                ) : (
-                    expenses.map(expense => (
-                        <ExpenseCard
-                            key={expense.id}
-                            expense={expense}
-                            onEdit={handleEdit}
-                            reloadExpenses={loadExpenses}
+                {/* Add/Edit Modal */}
+                <Modal
+                    visible={isAddDialogOpen}
+                    animationType="slide"
+                    presentationStyle="pageSheet"
+                    onRequestClose={() => setIsAddDialogOpen(false)}
+                >
+                    <View className="flex-1 bg-background p-4 pt-10">
+                        <View className="flex-row justify-between items-center mb-6">
+                            <Text className="text-xl font-bold text-foreground">
+                                {editingExpense ? 'Editar Gasto' : 'Adicionar Novo Gasto'}
+                            </Text>
+                            <TouchableOpacity onPress={() => setIsAddDialogOpen(false)}>
+                                <Text className="text-blue-500 font-medium">Fechar</Text>
+                            </TouchableOpacity>
+                        </View>
+
+                        <ExpenseForm
+                            formData={formData}
+                            setFormData={setFormData}
+                            editingExpense={editingExpense}
+                            handleSubmit={handleSubmit}
+                            resetForm={resetForm}
+                            setIsAddDialogOpen={setIsAddDialogOpen}
                         />
-                    ))
-                )}
-            </ScrollView>
-        </View>
+                    </View>
+                </Modal>
+
+                <View className="p-4 border-b border-border bg-background flex-row justify-between items-center">
+                    <View>
+                        <Text className="text-2xl font-bold text-foreground">Meus Gastos</Text>
+                        <Text className="text-muted-foreground">
+                            Total este mês: {formatCurrency(totalThisMonth)}
+                        </Text>
+                    </View>
+
+                    <Button
+                        onPress={() => {
+                            resetForm();
+                            setIsAddDialogOpen(true);
+                        }}
+                        className="bg-primary text-primary-foreground"
+                    >
+                        <Plus className="mr-2" color="#0F0F0F" size={16} />
+                        <Text className="text-primary-foreground font-medium">Adicionar</Text>
+                    </Button>
+                </View>
+
+                <ScrollView
+                    contentContainerStyle={{ padding: 16, paddingBottom: 100 }}
+                    refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
+                >
+                    {expenses.length === 0 ? (
+                        <Card>
+                            <CardContent className="pt-6">
+                                <View className="items-center space-y-4">
+                                    <Text className="text-6xl">💰</Text>
+                                    <View className="items-center">
+                                        <Text className="text-lg font-semibold text-foreground text-center">Nenhum gasto registrado</Text>
+                                        <Text className="text-muted-foreground text-center mt-2">
+                                            Adicione seus primeiros gastos para começar a controlar suas finanças.
+                                        </Text>
+                                    </View>
+                                </View>
+                            </CardContent>
+                        </Card>
+                    ) : (
+                        expenses.map(expense => (
+                            <ExpenseCard
+                                key={expense.id}
+                                expense={expense}
+                                onEdit={handleEdit}
+                                reloadExpenses={loadExpenses}
+                            />
+                        ))
+                    )}
+                </ScrollView>
+            </View>
+        </SafeAreaView>
     );
 };

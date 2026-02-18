@@ -4,6 +4,7 @@ import './src/global.css'; // Import NativeWind global styles if using a global 
 // For now, we proceed without importing a css file if we rely on standard tailwind classes.
 
 import React from 'react';
+import { StatusBar } from 'expo-status-bar';
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -53,6 +54,7 @@ initializeSync();
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
+      <StatusBar style="light" />
       <SafeAreaProvider>
         <NavigationContainer theme={DarkTheme}>
           <Tab.Navigator
